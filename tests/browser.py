@@ -27,7 +27,10 @@ def verify(browser, engine):
         assert "Fédération des étudiants FPMs" in page.title()
         assert page.locator("img.branding-logo").first.evaluate("e => e.naturalWidth > 0")
         assert page.locator("input:visible").count() > 0
-        assert page.locator("h1:visible").first.inner_text() == "Se connecter"
+        # Le texte du titre appartient au flow, la police appartient à la Brand.
+        heading = page.locator("h1:visible").first
+        assert heading.inner_text().strip()
+        assert "Poppins" in heading.evaluate("e => getComputedStyle(e).fontFamily")
         if os.getenv("AXE") and width in (1366, 390):
             page.evaluate(Path(os.environ["AXE"]).read_text())
             violations = page.evaluate("""async () => (await axe.run(document, {

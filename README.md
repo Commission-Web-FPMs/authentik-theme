@@ -96,8 +96,8 @@ d’une version ou le retour à l’archive précédente relève de k8s-cluster.
 
 ## Résultat attendu et limites
 
-Le libellé « Se connecter » est le titre du flow, qui est configuré en
-français uniquement dans le conteneur de test. Le titre par défaut peut
+Pour afficher « Se connecter », définir ce texte comme titre du flow
+dans Authentik. Les tests conservent le titre du flow fourni par défaut. Le titre par défaut peut
 être en anglais même avec une Brand française. Le pied de page, la langue
 et le choix entre identifiant et email restent gérés par Authentik.
 La variable de couleur primaire reste bleu foncé dans les deux modes car
