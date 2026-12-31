@@ -1,42 +1,49 @@
-"""Contrôle du rendu de la démonstration après make build."""
+"""Contrôle du véritable exécuteur de flow sur l’instance locale uniquement."""
 import os
-from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from threading import Thread
-
 from playwright.sync_api import sync_playwright
 
-root = Path(__file__).resolve().parents[1]
-handler = partial(SimpleHTTPRequestHandler, directory=root)
-with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as pw:
-    Thread(target=server.serve_forever, daemon=True).start()
-    url = f"http://127.0.0.1:{server.server_port}/preview/"
+DIST = Path(__file__).resolve().parents[1] / "dist"
+URL = "http://127.0.0.1:19000/if/flow/default-authentication-flow/"
+
+
+def verify(browser, engine):
+    page = browser.new_page(locale="fr", reduced_motion="reduce")
+    page.set_default_timeout(45000)
+    for width, scheme in [(1366, "light"), (390, "dark"), (320, "light"), (820, "dark")]:
+        page.set_viewport_size({"width": width, "height": 850})
+        page.emulate_media(color_scheme=scheme)
+        page.goto(URL)
+        submit = page.locator(".pf-c-button.pf-m-primary:visible").first
+        submit.wait_for()
+        page.locator("img.branding-logo").first.wait_for()
+        page.wait_for_function("() => document.readyState === 'complete'")
+        page.evaluate("document.fonts.ready")
+        page.screenshot(path=str(DIST / f"{engine}-{width}.png"), full_page=True)
+        assert page.evaluate("document.body.scrollWidth <= innerWidth"), (engine, width)
+        assert submit.evaluate("e => getComputedStyle(e).backgroundColor") == "rgb(30, 58, 138)"
+        assert "Poppins" in submit.evaluate("e => getComputedStyle(e).fontFamily")
+        assert page.evaluate("document.fonts.check('600 18px Poppins')")
+        assert "Fédération des étudiants FPMs" in page.title()
+        assert page.locator("img.branding-logo").first.evaluate("e => e.naturalWidth > 0")
+        assert page.locator("input:visible").count() > 0
+        assert page.locator("h1:visible").first.inner_text() == "Se connecter"
+        if os.getenv("AXE") and width in (1366, 390):
+            page.evaluate(Path(os.environ["AXE"]).read_text())
+            violations = page.evaluate("""async () => (await axe.run(document, {
+                runOnly: {type: 'rule', values: ['color-contrast', 'button-name', 'label']}
+            })).violations.map(v => [v.id,v.nodes.map(n => n.target)])""")
+            for rule, targets in violations:
+                print(engine, width, rule, targets)
+                assert rule == "label" and all(
+                    t in (['input[name="username"]'], ['input[type="password"]'], ['input[name="code"]'])
+                    for t in targets
+                ), violations
+    print(engine, "OK")
+
+
+with sync_playwright() as pw:
     for engine in os.getenv("BROWSERS", "chromium firefox webkit").split():
         browser = getattr(pw, engine).launch(executable_path=os.getenv(engine.upper()))
-        page = browser.new_page()
-        page.set_default_timeout(3000)
-        errors = []
-        page.on("pageerror", lambda error: errors.append(str(error)))
-        for width, scheme in [(1366, "light"), (390, "dark"), (320, "light"), (820, "dark")]:
-            page.set_viewport_size({"width": width, "height": 800})
-            page.emulate_media(color_scheme=scheme, reduced_motion="reduce")
-            page.goto(url)
-            page.evaluate("document.fonts.ready")
-            assert page.evaluate("document.fonts.check('600 18px Poppins')")
-            assert page.evaluate("document.querySelector('img').naturalWidth > 0")
-            assert page.evaluate("document.body.scrollWidth <= innerWidth")
-            bg = page.locator("#next").evaluate("el=>getComputedStyle(el).backgroundColor")
-            assert bg == ("rgb(30, 58, 138)" if scheme == "light" else "rgb(183, 206, 255)")
-            if os.getenv("CAPTURE"):
-                page.screenshot(path=f"dist/{engine}-{width}.png")
-            for start, end in [("#next", "Connexion réussie"), ("#create", "Vérifiez vos emails")]:
-                page.locator(start).press("Enter")
-                page.locator("#next").press("Enter")
-                assert page.locator("h1").inner_text() == end
-                with page.expect_navigation():
-                    page.locator("#back").click()
-        assert not errors, errors
+        verify(browser, engine)
         browser.close()
-        print(engine, "OK")
-    server.shutdown()

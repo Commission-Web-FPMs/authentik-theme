@@ -1,0 +1,52 @@
+name: fpms-theme-test
+x-authentik: &authentik
+  image: ghcr.io/goauthentik/server:2026.8.2
+  environment:
+    AUTHENTIK_SECRET_KEY: ${TEST_KEY:?}
+    AUTHENTIK_POSTGRESQL__HOST: database
+    AUTHENTIK_POSTGRESQL__USER: authentik
+    AUTHENTIK_POSTGRESQL__NAME: authentik
+    AUTHENTIK_POSTGRESQL__PASSWORD: ${TEST_DB:?}
+    AUTHENTIK_ERROR_REPORTING__ENABLED: "false"
+    AUTHENTIK_DISABLE_STARTUP_ANALYTICS: "true"
+  healthcheck:
+    test: ["CMD", "ak", "healthcheck"]
+    interval: 10s
+    start_period: 8m
+    retries: 6
+  depends_on:
+    database:
+      condition: service_healthy
+  volumes:
+    - ../../dist/theme.css:/theme/theme.css:ro
+    - ../../dist/email:/templates/email/fpms:ro
+    - ../../dist/branding:/data/media/public/fpms:ro
+services:
+  database:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: authentik
+      POSTGRES_PASSWORD: ${TEST_DB:?}
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "authentik"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  server:
+    <<: *authentik
+    command: server
+  loopback:
+    image: alpine/socat@sha256:c20bdf9720e300a0bf4995b28f795e45ff76ad1ad154a659e8e5f4e8e91e9ef6
+    command: ["TCP-LISTEN:9000,fork,reuseaddr", "TCP:server:9000"]
+    networks: [default, local]
+    ports:
+      - "127.0.0.1:19000:9000"
+  worker:
+    <<: *authentik
+    command: worker
+networks:
+  local: {}
+  default:
+    internal: true

@@ -18,8 +18,10 @@
 ak-flow-executor,
 .pf-c-login {
     font-family: var(--fede-font);
-    --pf-global--primary-color--100: var(--fede-blue);
-    --pf-global--primary-color--200: var(--fede-hover);
+    --pf-global--primary-color--100: #1e3a8a;
+    --pf-global--primary-color--200: #172f70;
+    --pf-global--BorderRadius--sm: .5rem;
+    --pf-global--spacer--form-element: .7rem;
     --pf-global--link--Color: var(--fede-blue);
     --pf-global--link--Color--hover: var(--fede-hover);
     --ak-c-flow-executor__locale-select--Color: var(--fede-muted);
@@ -85,4 +87,78 @@ ak-flow-executor::part(footer) {
     .pf-c-login .pf-c-button {
         transition: background-color 150ms ease;
     }
+}
+
+/* Actions secondaires exportées par les stages Identification et Password. */
+ak-flow-executor::part(challenge-additional-actions) {
+    color: var(--fede-muted);
+    font-family: var(--fede-font);
+    font-size: .875rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+ak-flow-executor::part(locale-select-select) {
+    font-family: var(--fede-font);
+    border-radius: .5rem;
+}
+
+ak-flow-executor::part(locale-select-select):focus-visible,
+ak-library::part(search-input):focus-visible {
+    outline: 3px solid var(--fede-focus);
+    outline-offset: 3px;
+}
+
+/* Conserver les couleurs sémantiques natives des alertes et actions critiques. */
+ak-user-settings,
+ak-library {
+    font-family: var(--fede-font);
+    --pf-global--link--Color: var(--fede-blue);
+    --pf-global--link--Color--hover: var(--fede-hover);
+}
+
+ak-library::part(card) {
+    background-color: var(--fede-panel);
+    color: var(--fede-text);
+    border-radius: .625rem;
+    box-shadow: var(--fede-shadow);
+    border: 1px solid var(--fede-border);
+}
+
+ak-library::part(card):focus-within {
+    outline: 3px solid var(--fede-focus);
+    outline-offset: 3px;
+}
+
+ak-library::part(app-group-header) {
+    font: 600 1.125rem/1.5 var(--fede-font);
+    color: var(--fede-blue);
+}
+
+ak-library::part(search-input) {
+    font-family: var(--fede-font);
+    border-radius: .5rem;
+    min-height: 2.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pf-c-login .pf-c-button,
+    ak-library::part(card) {
+        transition: none;
+    }
+}
+
+/* Le fond uni remplace la photographie native, y compris derrière le sélecteur. */
+ak-flow-executor::part(locale-select) {
+    --ak-c-flow-executor__locale-select--Color: var(--fede-muted);
+    --ak-c-flow-executor__locale-select--Color--hover: var(--fede-blue);
+    --ak-c-locale-select--label--Color: var(--fede-muted);
+    color: var(--fede-muted);
+    filter: none;
+    text-shadow: none;
+}
+
+ak-flow-executor::part(locale-select-label) {
+    color: var(--fede-muted);
+    text-shadow: none;
 }

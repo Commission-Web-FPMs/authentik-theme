@@ -1,0 +1,12 @@
+{
+  "account_confirmation": {
+    "title": "Confirmez votre adresse email",
+    "body": "Pour poursuivre votre inscription à la Fédération des étudiants FPMs, confirmez votre adresse email.",
+    "action": "Confirmer mon adresse"
+  },
+  "password_reset": {
+    "title": "Réinitialisez votre mot de passe",
+    "body": "Vous avez demandé à modifier le mot de passe de votre compte. Utilisez ce lien pour en choisir un nouveau.",
+    "action": "Choisir un mot de passe"
+  }
+}
