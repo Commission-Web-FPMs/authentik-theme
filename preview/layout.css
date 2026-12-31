@@ -1,0 +1,24 @@
+/* Simulation du conteneur natif. Aucun de ces styles dans la Brand. */
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; font: 15px/1.6 system-ui; }
+main { width: min(100%, calc(var(--fede-width) + 3rem)); margin: auto; padding: 2rem 1.5rem; }
+img { display: block; width: min(100%, 22rem); margin: 0 auto 2rem; }
+article { padding: 2rem var(--ak-c-login--spacer); box-shadow: var(--ak-c-login__main--BoxShadow); }
+h1 { margin: 0 0 .45rem; }
+p { color: var(--fede-muted); margin: 0 0 1.6rem; }
+strong, #field { color: var(--fede-text); font-weight: 500; }
+.sample { padding: .7rem .9rem; border: 1px solid var(--fede-border); border-radius: .5rem; margin: .4rem 0 1.25rem; color: var(--fede-muted); }
+button, summary, select { font: 500 .875rem var(--fede-font); color: var(--fede-blue); cursor: pointer; border: 0; background: transparent; padding: .5rem .25rem; }
+button:hover, summary:hover { text-decoration: underline; }
+.pf-c-button { width: 100%; font-size: .95rem; }
+#signup { border-top: 1px solid color-mix(in srgb, var(--fede-border) 40%, transparent); padding-top: 1rem; text-align: center; margin-top: 1.5rem; color: var(--fede-muted); font-size: .875rem; }
+#back { margin: 1rem auto 0; }
+#back:not([hidden]) { display: block; }
+details { margin: 1rem auto 0; text-align: center; }
+summary { list-style: none; }
+footer { text-align: center; color: var(--fede-muted); font-size: .75rem; padding: 1rem; }
+select { background: var(--fede-panel); font-size: .8rem; }
+@media (max-width: 520px) {
+    article { padding: 0; }
+    img { margin-bottom: 2.5rem; }
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src data:; img-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Fédération des étudiants FPMs · Démonstration</title>
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="../dist/theme.css">
+<body class="pf-c-login">
+<main>
+    <img id="brand" alt="Fédération des étudiants FPMs" src="../dist/logo.svg">
+    <article class="pf-c-login__main">
+        <h1 class="pf-c-title" tabindex="-1">Se connecter</h1>
+        <p id="context">Pour accéder à <strong>Carte Fédé</strong></p>
+        <div id="field">Identifiant ou adresse email</div>
+        <div class="sample" id="sample">camille@example.org</div>
+        <button class="pf-c-button pf-m-primary" id="next">Continuer</button>
+        <div id="signup">Pas encore de compte ? <button id="create">Créer mon compte</button></div>
+        <button id="back" hidden>Retour à la connexion</button>
+    </article>
+    <details>
+        <summary>Besoin d’aide ?</summary>
+        <p id="hint">Vous pouvez utiliser l’adresse email associée à votre compte.</p>
+    </details>
+</main>
+<footer>Maquette fictive · Saisie désactivée
+    <select aria-label="Apparence">
+        <option value="auto">Système</option>
+        <option value="light">Clair</option>
+        <option value="dark">Sombre</option>
+    </select>
+</footer>
+<script src="demo.js"></script>
+</body>
+</html>
