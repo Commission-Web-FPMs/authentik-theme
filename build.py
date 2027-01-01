@@ -8,7 +8,7 @@ from zipfile import ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "dist"
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 NAME = "Fédération des étudiants FPMs"
 
 

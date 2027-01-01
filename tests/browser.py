@@ -27,6 +27,12 @@ def verify(browser, engine):
         assert "Fédération des étudiants FPMs" in page.title()
         assert page.locator("img.branding-logo").first.evaluate("e => e.naturalWidth > 0")
         assert page.locator("input:visible").count() > 0
+        help_link = page.get_by_role("link", name="Besoin d’aide ? Contacter la Commission Web")
+        help_link.wait_for()
+        assert help_link.get_attribute("href") == "https://example.invalid/aide/"
+        box = help_link.bounding_box()
+        assert box and 43 <= box["height"] <= 68, (engine, width, box)
+        assert abs(box["x"] + box["width"] / 2 - width / 2) <= 12, (engine, width, box)
         # Le texte du titre appartient au flow, la police appartient à la Brand.
         heading = page.locator("h1:visible").first
         assert heading.inner_text().strip()

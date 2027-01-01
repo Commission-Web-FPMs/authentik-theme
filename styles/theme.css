@@ -44,6 +44,45 @@ ak-flow-executor::part(footer) {
     filter: none;
 }
 
+/* Authentik répartit les liens sur quatre colonnes même sur téléphone.
+   Avec un seul lien et la signature, chacun peut occuper toute une ligne. */
+ak-flow-executor ak-brand-links > ul.pf-c-list.pf-m-inline[part="list"][data-count="2"] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .25rem;
+    width: 100%;
+    padding: 0;
+    text-align: center;
+}
+
+ak-flow-executor ak-brand-links > ul[data-count="2"] > li[part="list-item"] {
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    font-size: .875rem;
+    line-height: 1.45;
+    text-wrap: balance;
+}
+
+ak-flow-executor ak-brand-links a[part="list-item-link"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: .375rem .625rem;
+    max-width: 100%;
+    color: var(--fede-blue);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    border-radius: .5rem;
+}
+
+ak-flow-executor ak-brand-links a[part="list-item-link"]:focus-visible {
+    outline: 3px solid var(--fede-focus);
+    outline-offset: 2px;
+}
+
 @media (max-width: 520px) {
     ak-flow-executor::part(login),
     .pf-c-login {

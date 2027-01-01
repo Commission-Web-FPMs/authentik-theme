@@ -20,6 +20,9 @@ def check(source, values):
 
 
 flow = read("web/src/flow/FlowExecutor.ts")
+footer = read("web/src/flow/components/ak-brand-footer.ts")
+check(footer, ['@customElement("ak-brand-links")', 'part="list"', 'part="list-item"',
+               'part="list-item-link"', 'data-count=', 'return this;'])
 library = read("web/src/user/LibraryPage/ak-library.ts")
 tokens = read("web/src/styles/authentik/components/Login/login-tokens.css")
 for element, source in [("ak-flow-executor", flow), ("ak-library", library)]:

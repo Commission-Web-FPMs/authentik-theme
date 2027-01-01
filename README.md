@@ -12,7 +12,7 @@ Avec Python 3.10+ et Make, sans téléchargement :
 ```sh
 make test
 cd dist
-sha256sum -c authentik-theme-0.2.0.zip.sha256
+sha256sum -c authentik-theme-0.2.1.zip.sha256
 ```
 
 `make build` reconstruit uniquement les fichiers. Le numéro de version se
@@ -96,10 +96,12 @@ d’une version ou le retour à l’archive précédente relève de k8s-cluster.
 
 ## Résultat attendu et limites
 
-Pour afficher « Se connecter », définir ce texte comme titre du flow
-dans Authentik. Les tests conservent le titre du flow fourni par défaut. Le titre par défaut peut
-être en anglais même avec une Brand française. Le pied de page, la langue
-et le choix entre identifiant et email restent gérés par Authentik.
+La [configuration de connexion](https://github.com/Commission-Web-FPMs/k8s-cluster/blob/main/docs/authentik/connexion.md)
+définit le titre français, l’aide commune et les méthodes de connexion.
+Les tests CSS conservent le titre natif et utilisent une destination d’aide
+fictive. Avec un lien et la signature Authentik, la version 0.2.1 empile
+les deux éléments et réserve toute la largeur au lien sur téléphone.
+Les autres configurations du pied de page conservent leur disposition.
 La variable de couleur primaire reste bleu foncé dans les deux modes car
 le composant de soumission natif impose un texte clair.
 
